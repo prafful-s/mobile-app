@@ -5,3 +5,8 @@
 #
 
 $include "./default_clientheaders.any"
+
+# CORS request headers, so the publish CORS policy can answer AEM Forms requests from the DA demo site
+"Origin"
+"Access-Control-Request-Method"
+"Access-Control-Request-Headers"
