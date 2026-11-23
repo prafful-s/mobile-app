@@ -1,0 +1,24 @@
+{
+  "alloworigin": [],
+  "alloworiginregexp": [
+    "https://[a-z0-9-]+--da-demo-site-milan-v2--milandevnath-aem\\.aem\\.(page|live)",
+    "http://localhost:3000"
+  ],
+  "allowedpaths": [
+    "/content/forms/af/.*\\.model\\.json",
+    "/adobe/forms/af/submit/.*"
+  ],
+  "supportedheaders": [
+    "Origin",
+    "Accept",
+    "Content-Type",
+    "X-Requested-With",
+    "x-adobe-form-hostname",
+    "Access-Control-Request-Method",
+    "Access-Control-Request-Headers"
+  ],
+  "supportedmethods": ["GET", "HEAD", "POST", "OPTIONS"],
+  "maxage:Integer": 1800,
+  "supportscredentials": false,
+  "exposedheaders": [""]
+}
