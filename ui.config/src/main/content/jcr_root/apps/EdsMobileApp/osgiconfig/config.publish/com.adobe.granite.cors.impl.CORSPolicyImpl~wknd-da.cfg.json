@@ -1,0 +1,24 @@
+{
+  "alloworigin": [],
+  "alloworiginregexp": [
+    "https://[a-z0-9-]+--wknd-da--harshal759\\.(preview\\.da\\.live|aem\\.page|aem\\.live)"
+  ],
+  "allowedpaths": [
+    "/adobe/forms/af/.*",
+    "/content/forms/af/.*\\.model\\.json"
+  ],
+  "supportedheaders": [
+    "Origin",
+    "Accept",
+    "Authorization",
+    "Content-Type",
+    "X-Requested-With",
+    "x-adobe-form-hostname",
+    "Access-Control-Request-Method",
+    "Access-Control-Request-Headers"
+  ],
+  "supportedmethods": ["GET", "HEAD", "POST", "OPTIONS"],
+  "maxage:Integer": 1800,
+  "supportscredentials": false,
+  "exposedheaders": [""]
+}
