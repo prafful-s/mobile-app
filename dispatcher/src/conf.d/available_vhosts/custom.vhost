@@ -1,9 +1,10 @@
 #
 # Customer copy of default.vhost (the shipped default.vhost must not be edited).
 #
-# Differences from default.vhost: the CORS block below, which lets the DA preview
-# site call the Forms APIs (for example /adobe/forms/af/listforms) from the browser.
-# enabled_vhosts/custom.vhost links to this file instead of default.vhost.
+# Same as default.vhost; enabled_vhosts/custom.vhost links to this file instead.
+# CORS is not handled here: AEM's CORS policies in ui.config (config.publish,
+# com.adobe.granite.cors.impl.CORSPolicyImpl~*) answer it, so the Origin header
+# must stay forwarded in conf.dispatcher.d/clientheaders/clientheaders.any.
 #
 
 # Include customer defined variables
@@ -20,14 +21,6 @@ Include conf.d/variables/custom.vars
 	# Add header breadcrumbs for help in troubleshooting
 	<IfModule mod_headers.c>
 		Header add X-Vhost "publish"
-	</IfModule>
-	# CORS for the DA preview site. Add one trusted-origin line per allowed origin.
-	<IfModule mod_headers.c>
-		SetEnvIfExpr "req_novary('Origin') == ''" CORSProcessing=false
-		SetEnvIfExpr "req_novary('Origin') != ''" CORSProcessing=true
-		SetEnvIfExpr "env('CORSProcessing') == 'true' && req_novary('Origin') =~ m#(https://main--wknd-da--harshal759\.preview\.da\.live$)#" CORSTrusted=true
-		Header always set Access-Control-Allow-Origin "https://main--wknd-da--harshal759.preview.da.live" env=CORSTrusted
-		Header merge Vary Origin env=CORSTrusted
 	</IfModule>
 	<Directory />
 		<IfModule disp_apache2.c>
