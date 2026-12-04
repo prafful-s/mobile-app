@@ -3,6 +3,7 @@
   "alloworiginregexp": [
     "https://[a-z0-9-]+--da-demo-site-milan-v2--milandevnath-aem\\.aem\\.(page|live)",
     "https://[a-z0-9-]+--da-aep-poc--harshal759\\.aem\\.(page|live)",
+    "https://[a-z0-9-]+--luma-site(-da)?--harshal759\\.aem\\.(page|live)",
     "http://localhost:3000"
   ],
   "allowedpaths": [
