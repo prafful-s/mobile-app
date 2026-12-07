@@ -1,6 +1,7 @@
 package com.edsMobileApp.core.services.impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -116,5 +117,33 @@ class HeroCardVariantTest {
     void otherHeroLayoutsStayBanners() {
         final Map<String, Object> entry = exported("text", "<h1>T</h1><p>B</p>", "herolayout", "overlay");
         assertEquals("banner", componentOf(entry));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Object contentOf(final Map<String, Object> entry, final String key) {
+        return ((Map<String, Object>) entry.get(SchemaConstants.KEY_CONTENT)).get(key);
+    }
+
+    @Test
+    void anImageLeftHeroTakesItsButtonStyleFromCtaStyle() {
+        for (final String[] pair : new String[][] {
+                {"link", "text"}, {"button", "contained"}, {"button-secondary", "contained-tonal"}}) {
+            final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-left",
+                    "ctastyle", pair[0]);
+            assertEquals(pair[1], contentOf(entry, "buttonVariant"), pair[0]);
+        }
+    }
+
+    @Test
+    void anImageRightHeroWithNoCtaStyleSendsNoButtonVariant() {
+        final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-right");
+        assertNull(contentOf(entry, "buttonVariant"));
+    }
+
+    @Test
+    void theMobileButtonVariantStillOverridesCtaStyle() {
+        final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-left",
+                "ctastyle", "link", "mobilebuttonvariant", "outlined");
+        assertEquals("outlined", contentOf(entry, "buttonVariant"));
     }
 }
