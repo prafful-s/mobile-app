@@ -117,4 +117,31 @@ class HeroCardVariantTest {
         final Map<String, Object> entry = exported("text", "<h1>T</h1><p>B</p>", "herolayout", "overlay");
         assertEquals("banner", componentOf(entry));
     }
+
+    @SuppressWarnings("unchecked")
+    private static Object contentOf(final Map<String, Object> entry, final String key) {
+        return ((Map<String, Object>) entry.get(SchemaConstants.KEY_CONTENT)).get(key);
+    }
+
+    @Test
+    void anImageLeftHeroTakesItsImageResizeModeFromTheMobileTab() {
+        for (final String mode : new String[] {"contain", "cover"}) {
+            final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-left",
+                    "mobileimageresize", mode);
+            assertEquals(mode, contentOf(entry, "imageResize"), mode);
+        }
+    }
+
+    @Test
+    void anImageRightHeroWithNoResizeModeAuthoredCoversTheImage() {
+        final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-right");
+        assertEquals("cover", contentOf(entry, "imageResize"));
+    }
+
+    @Test
+    void aCardStillTakesItsImageStyleFromTheCardField() {
+        final Map<String, Object> entry = exported("text", "<h2>T</h2><p>B</p>", "herolayout", "image-left",
+                "mobileimagestyle", "contain");
+        assertEquals("contain", contentOf(entry, "imageResize"));
+    }
 }

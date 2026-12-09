@@ -14,7 +14,7 @@
       "extract": { "from": "text", "select": "a", "as": "attr", "attribute": "href" },
       "default": "#" },
     { "target": "image", "from": "image" },
-    { "target": "imageResize", "from": "mobileimagestyle",
+    { "target": "imageResize", "first": ["mobileimagestyle", "mobileimageresize"],
       "map": {
         "": "cover",
         "contain": "contain",
